@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0
+## 0.4.0 (2026-12-30)
 
 First public release. Earlier versions were internal and Spanish only.
 
