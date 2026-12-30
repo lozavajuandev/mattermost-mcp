@@ -1,0 +1,52 @@
+# Example deployment of the multi-user HTTP mode. Copy to compose.yaml and adapt.
+#
+# The server speaks plain HTTP and trusts the last X-Forwarded-For entry: it must sit behind a
+# TLS-terminating reverse proxy and must not be reachable directly from the internet.
+# The proxy has to route two things to port 8787 of this container:
+#   - the MCP endpoint            /mcp
+#   - the OAuth resource metadata /.well-known/oauth-protected-resource  (and everything under it)
+
+services:
+  mattermost-mcp:
+    build: .
+    image: mattermost-mcp:0.4.0
+    restart: unless-stopped
+    environment:
+      # Public URL of Mattermost: used in links and announced as the OAuth authorization server.
+      MATTERMOST_URL: https://chat.example.com
+      # Public URL of this endpoint, path included.
+      MCP_PUBLIC_URL: https://chat.example.com/mcp
+      # Optional. Internal address of Mattermost, if it runs on the same Docker network.
+      # MATTERMOST_API_URL: http://mattermost:8065
+      # Optional. en (default) or es.
+      # MCP_LANG: en
+      # Optional. Default team, signature appended to every message, read-only mode.
+      # MATTERMOST_TEAM: main
+      # MATTERMOST_SIGNATURE: "_(via agent)_"
+      # MATTERMOST_READ_ONLY: "1"
+      # Optional. Company directory endpoint on the Mattermost server; enables find_people.
+      # MATTERMOST_PEOPLE_PATH: /plugins/com.example.directory/api/v1/people
+      # Optional. Calls per minute per user (default 60); each message of a batch counts.
+      # MCP_RATE_LIMIT: "60"
+
+    # Hardening: nothing here needs to write to disk or to hold any privilege.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+
+    # Without Traefik: publish the port on localhost only and point your reverse proxy at it.
+    ports:
+      - "127.0.0.1:8787:8787"
+
+    # With Traefik (optional example): remove "ports" above, attach this service to the network
+    # Traefik watches, and adapt the entry point and TLS settings to yours. It serves the endpoint
+    # and the metadata on the same host as Mattermost; Mattermost keeps every other path.
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.mattermost-mcp.rule=Host(`chat.example.com`) && (PathPrefix(`/mcp`) || PathPrefix(`/.well-known/oauth-protected-resource`))
+    #   - traefik.http.routers.mattermost-mcp.entrypoints=websecure
+    #   - traefik.http.routers.mattermost-mcp.tls=true
+    #   - traefik.http.services.mattermost-mcp.loadbalancer.server.port=8787

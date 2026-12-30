@@ -1,0 +1,5739 @@
+[
+ {
+  "name": "protocol",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2025-06-18",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "golden-client",
+      "version": "<<version>>"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2024-11-05"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "1999-01-01"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "initialize"
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/initialized"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "ping"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/list"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "resources/list"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "prompts/list"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "does/not/exist"
+   },
+   {
+    "<<raw>>": "this is not json"
+   },
+   {
+    "<<raw>>": ""
+   },
+   5,
+   "a string",
+   [
+    {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "method": "ping"
+    },
+    {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 11,
+     "method": "does/not/exist"
+    },
+    7
+   ],
+   [
+    {
+     "jsonrpc": "2.0",
+     "method": "notifications/initialized"
+    },
+    {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled"
+    }
+   ],
+   [],
+   {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "initialize",
+    "params": [
+     "positional"
+    ]
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "nope",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": null
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call"
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": null,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "result": {
+      "tools": [
+       {
+        "name": "whoami",
+        "description": "Devuelve el usuario de Mattermost en cuyo nombre actúa este conector y sus equipos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {}
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "list_channels",
+        "description": "Lista los canales en los que soy miembro (públicos, privados, directos y grupos).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "type": "string",
+           "description": "Nombre del equipo (opcional)"
+          },
+          "filter": {
+           "type": "string",
+           "description": "Texto para filtrar por nombre (opcional)"
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "find_people",
+        "description": "<<find_people description: reworded in 0.4.0>>",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "description": "Nombre, puesto, departamento o extensión"
+          },
+          "skill": {
+           "type": "string",
+           "description": "Tema: quién sabe de esto (en lugar de query)"
+          },
+          "department": {
+           "type": "string",
+           "description": "Miembros de este departamento (en lugar de query)"
+          },
+          "absent_today": {
+           "type": "boolean",
+           "description": "true = quién está ausente hoy"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 15,
+           "maximum": 50
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_users",
+        "description": "Busca usuarios por nombre, apellido o username para saber a quién escribir.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "term": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "term"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_messages",
+        "description": "Lee los últimos mensajes de un canal o conversación directa.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20,
+           "maximum": 200
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_thread",
+        "description": "Lee un hilo completo a partir del id de cualquiera de sus mensajes.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_messages",
+        "description": "Busca mensajes con la sintaxis de Mattermost (from:, in:, after:, \"frase\"...).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "terms": {
+           "type": "string"
+          },
+          "team": {
+           "type": "string"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20
+          }
+         },
+         "required": [
+          "terms"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "send_message",
+        "description": "Envía un mensaje a un canal, a un usuario (DM) o a un grupo, EN NOMBRE DEL USUARIO autenticado. Admite Markdown, respuestas en hilo y adjuntos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "message": {
+           "type": "string",
+           "description": "Texto (Markdown). Usa @usuario para mencionar."
+          },
+          "reply_to": {
+           "type": "string",
+           "description": "Id de un mensaje para responder en su hilo (opcional)"
+          },
+          "files": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Rutas de ficheros locales a adjuntar (opcional, máx. 10)"
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false,
+         "openWorldHint": true
+        }
+       },
+       {
+        "name": "edit_message",
+        "description": "Edita el texto de un mensaje propio.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "add_reaction",
+        "description": "Añade una reacción con emoji a un mensaje (p. ej. 'thumbsup', 'white_check_mark').",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "emoji": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "emoji"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false
+        }
+       }
+      ]
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "resources": []
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "result": {
+      "prompts": []
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "error": {
+      "code": -32601,
+      "message": "Método no soportado: does/not/exist"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32700,
+      "message": "JSON inválido"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": null,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "Petición inválida"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "Petición inválida"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": [
+     {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "result": {}
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "error": {
+       "code": -32601,
+       "message": "Método no soportado: does/not/exist"
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+       "code": -32600,
+       "message": "Petición inválida"
+      }
+     }
+    ],
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": null,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": null,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 12,
+     "error": {
+      "code": -32603,
+      "message": "Error interno"
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "error interno: AttributeError(\"'list' object has no attribute 'get'\")"
+    ],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 13,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: nope"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 14,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: None"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 15,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: None"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   }
+  ]
+ },
+ {
+  "name": "reading",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "name": "whoami",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "filter": "TOWN"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "filter": "zzz-nothing"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 20,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "team": "nope"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 21,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "team": "Main Team"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 22,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "team": "teammain000000000000000000"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "method": "tools/call",
+    "params": {
+     "name": "search_users",
+     "arguments": {
+      "term": "example"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 24,
+    "method": "tools/call",
+    "params": {
+     "name": "search_users",
+     "arguments": {
+      "term": "zzz"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 25,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 26,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "~town-square",
+      "limit": 2
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 27,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "main/town-square",
+      "limit": 0
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 28,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "Town Square"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 29,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "chantown000000000000000000",
+      "limit": 500
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 30,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "abcdefghijklmnopqrstuvwxyz"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 31,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "@bob"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 32,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "@bob,@carol"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 33,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": " @bob , carol "
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 34,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "empty-room"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 35,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": ""
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 36,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "   "
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 37,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "does-not-exist"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 38,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "@nobody"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 39,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square",
+      "team": "main"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 40,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square",
+      "team": "nope"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 41,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "secret-plans",
+      "limit": "3"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 42,
+    "method": "tools/call",
+    "params": {
+     "name": "read_thread",
+     "arguments": {
+      "post_id": "post0000000000000000000001"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 43,
+    "method": "tools/call",
+    "params": {
+     "name": "read_thread",
+     "arguments": {
+      "post_id": "post0000000000000000000002"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 44,
+    "method": "tools/call",
+    "params": {
+     "name": "read_thread",
+     "arguments": {
+      "post_id": "post0000000000000000000004"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 45,
+    "method": "tools/call",
+    "params": {
+     "name": "read_thread",
+     "arguments": {
+      "post_id": "nopost00000000000000000000"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 46,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "reply"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "hello",
+      "limit": 1
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 48,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "hello",
+      "team": "main",
+      "limit": 500
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 49,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "nothing matches this"
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 16,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @alice — Alice Example\nServidor: https://chat.example.com\nEquipos: Main Team (main)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 17,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n@bob  [directo]    (id dmalicebob0000000000000000)\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~empty-room  [público]  Empty Room  (id chanempty00000000000000000)\n~abcdefghijklmnopqrstuvwxyz  [público]  Id Lookalike  (id chanidlike0000000000000000)\n~town-square  [público]  Town Square  (id chantown000000000000000000)\n~secret-plans  [privado]  Secret Plans  (id chansecret0000000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "bob00000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 18,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n~town-square  [público]  Town Square  (id chantown000000000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 19,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n(ninguno)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 20,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No perteneces al equipo 'nope'"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 21,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n@bob  [directo]    (id dmalicebob0000000000000000)\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~empty-room  [público]  Empty Room  (id chanempty00000000000000000)\n~abcdefghijklmnopqrstuvwxyz  [público]  Id Lookalike  (id chanidlike0000000000000000)\n~town-square  [público]  Town Square  (id chantown000000000000000000)\n~secret-plans  [privado]  Secret Plans  (id chansecret0000000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 22,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n@bob  [directo]    (id dmalicebob0000000000000000)\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~empty-room  [público]  Empty Room  (id chanempty00000000000000000)\n~abcdefghijklmnopqrstuvwxyz  [público]  Id Lookalike  (id chanidlike0000000000000000)\n~town-square  [público]  Town Square  (id chantown000000000000000000)\n~secret-plans  [privado]  Secret Plans  (id chansecret0000000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 23,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "@alice — Alice Example Engineer\n@bob — Bob Example\n@carol — Carol Example Designer\n@frank — Frank Example"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/users/search",
+      {
+       "term": "example",
+       "limit": 20
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 24,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Sin resultados"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/users/search",
+      {
+       "term": "zzz",
+       "limit": 20
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 25,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:03 UTC] @bob (post post0000000000000000000003) [+2 adjunto(s)]:\nReport attached\n\n[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=20",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "carol000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 26,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=2",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 27,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=1",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 28,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:03 UTC] @bob (post post0000000000000000000003) [+2 adjunto(s)]:\nReport attached\n\n[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/Town%20Square",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 29,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:03 UTC] @bob (post post0000000000000000000003) [+2 adjunto(s)]:\nReport attached\n\n[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/channels/chantown000000000000000000",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=200",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 30,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~abcdefghijklmnopqrstuvwxyz:\n\n(sin mensajes)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/channels/abcdefghijklmnopqrstuvwxyz",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/abcdefghijklmnopqrstuvwxyz",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chanidlike0000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 31,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "@bob:\n\n[2026-01-01 12:07 UTC] @bob (post post0000000000000000000007):\nHi Alice"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000"
+      ]
+     ],
+     [
+      "GET /api/v4/channels/dmalicebob0000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 32,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "grupo alice, bob, carol:\n\n[2026-01-01 12:08 UTC] @carol (post post0000000000000000000008):\nHello group"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "GET /api/v4/users/username/carol",
+      null
+     ],
+     [
+      "POST /api/v4/channels/group",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000",
+       "carol000000000000000000000"
+      ]
+     ],
+     [
+      "GET /api/v4/channels/gmalicebobcarol00000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 33,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "grupo alice, bob, carol:\n\n[2026-01-01 12:08 UTC] @carol (post post0000000000000000000008):\nHello group"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "GET /api/v4/users/username/carol",
+      null
+     ],
+     [
+      "POST /api/v4/channels/group",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000",
+       "carol000000000000000000000"
+      ]
+     ],
+     [
+      "GET /api/v4/channels/gmalicebobcarol00000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 34,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~empty-room:\n\n(sin mensajes)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/empty-room",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chanempty00000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 35,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Falta el canal"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 36,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Falta el canal"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 37,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No encuentro el canal 'does-not-exist' (o no eres miembro)"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/does-not-exist",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 38,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No existe el usuario @nobody"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/nobody",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 39,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:03 UTC] @bob (post post0000000000000000000003) [+2 adjunto(s)]:\nReport attached\n\n[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 40,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No perteneces al equipo 'nope'"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 41,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~secret-plans:\n\n[2026-01-01 12:06 UTC] @bob (post post0000000000000000000006):\nThe secret plan"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/secret-plans",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chansecret0000000000000000/posts?per_page=3",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 42,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/posts/post0000000000000000000001/thread",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 43,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/posts/post0000000000000000000002/thread",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 44,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:04 UTC] @carol (post post0000000000000000000004):\nStandalone note with ñ and 🎉"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/posts/post0000000000000000000004/thread",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 45,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Mattermost 404 en GET /posts/nopost00000000000000000000/thread: Post not found"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/posts/nopost00000000000000000000/thread",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 46,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply\n\n[2026-01-01 12:02 UTC] @bob (post post0000000000000000000002) (respuesta a post0000000000000000000001):\nReply in the thread"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/teams/teammain000000000000000000/posts/search",
+      {
+       "terms": "reply",
+       "is_or_search": false,
+       "per_page": 20,
+       "page": 0
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 47,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:08 UTC] @carol (post post0000000000000000000008):\nHello group"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/teams/teammain000000000000000000/posts/search",
+      {
+       "terms": "hello",
+       "is_or_search": false,
+       "per_page": 1,
+       "page": 0
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 48,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:08 UTC] @carol (post post0000000000000000000008):\nHello group\n\n[2026-01-01 12:01 UTC] @alice (post post0000000000000000000001):\nHello team"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/teams/teammain000000000000000000/posts/search",
+      {
+       "terms": "hello",
+       "is_or_search": false,
+       "per_page": 100,
+       "page": 0
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 49,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "(sin mensajes)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/teams/teammain000000000000000000/posts/search",
+      {
+       "terms": "nothing matches this",
+       "is_or_search": false,
+       "per_page": 20,
+       "page": 0
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "directory",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 50,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "example"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 51,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "skill": "python"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 52,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "department": "engineering"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 53,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "absent_today": true
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 54,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 55,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": ""
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 56,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "nobody-here"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 57,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "example",
+      "limit": 2
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 58,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "example",
+      "limit": 500
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 59,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "example",
+      "limit": 0
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 60,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "boom"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 61,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "skill": "design",
+      "department": "finance",
+      "absent_today": true,
+      "query": "x"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 62,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "department": "finance",
+      "absent_today": true,
+      "query": "x"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 63,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "absent_today": true,
+      "query": "x"
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 50,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "4 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy\n- Carol Example | Engineering | sabe de: design\n- Dana Example"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 51,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "1 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&skill=python",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 52,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "2 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Carol Example | Engineering | sabe de: design"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&department=engineering",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 53,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "2 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&absent=1",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 54,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Indica query, skill, department o absent_today"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 55,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Indica query, skill, department o absent_today"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 56,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Sin resultados en el directorio."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&q=nobody-here",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 57,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "4 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=2&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 58,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "4 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy\n- Carol Example | Engineering | sabe de: design\n- Dana Example"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=50&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 59,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "4 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=1&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 60,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Directorio no disponible (500)"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&q=boom",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 61,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "1 resultado(s):\n- Carol Example | Engineering | sabe de: design"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&skill=design",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 62,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "1 resultado(s):\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&department=finance",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 63,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "2 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost\n- Bob Example | @bob | Accountant | Finance | responsable: Dana Example | tel: 102 | AUSENTE hoy"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&absent=1",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "writing",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 64,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Hello from the agent"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 65,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@bob",
+      "message": "Direct hello"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 66,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@bob,@carol",
+      "message": "Group hello"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 67,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@carol",
+      "message": "First direct message"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 68,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@bob,@frank",
+      "message": "A brand new group"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 69,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@alice",
+      "message": "Note to self"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 70,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Thread reply",
+      "reply_to": "post0000000000000000000001"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 71,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Reply to a reply",
+      "reply_to": "post0000000000000000000002"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 72,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Wrong channel",
+      "reply_to": "post0000000000000000000006"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 73,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "No such parent",
+      "reply_to": "nopost00000000000000000000"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 74,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "   "
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 75,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "",
+      "files": []
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 76,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "With a local file",
+      "files": [
+       "<<golden>>/attachment.txt"
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 77,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "",
+      "files": [
+       "<<golden>>/attachment.txt"
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 78,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Two files",
+      "files": [
+       "<<golden>>/attachment.txt",
+       {
+        "filename": "note.txt",
+        "content_base64": "aGVsbG8="
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 79,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Missing file",
+      "files": [
+       "/nonexistent-dir-for-tests/missing.txt"
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 80,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Bad base64",
+      "files": [
+       {
+        "filename": "bad.txt",
+        "content_base64": "not base64!"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 81,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Bad format",
+      "files": [
+       123
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 82,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "No filename",
+      "files": [
+       {
+        "content_base64": "aGVsbG8="
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 83,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Odd filename",
+      "files": [
+       {
+        "filename": "dir/sub/",
+        "content_base64": "aGVsbG8="
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 84,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Too big",
+      "files": [
+       {
+        "filename": "big.bin",
+        "content_base64": "<<zeros-base64:20971521>>"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 85,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Just under the limit",
+      "files": [
+       {
+        "filename": "big.bin",
+        "content_base64": "<<zeros-base64:20971520>>"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 86,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "does-not-exist",
+      "message": "Nowhere"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 87,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "secret-plans",
+      "message": "With team",
+      "team": "main"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 88,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "chansecondchat000000000000",
+      "message": "Not a member"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 89,
+    "method": "tools/call",
+    "params": {
+     "name": "edit_message",
+     "arguments": {
+      "post_id": "post0000000000000000000001",
+      "message": "Edited text"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 90,
+    "method": "tools/call",
+    "params": {
+     "name": "edit_message",
+     "arguments": {
+      "post_id": "post0000000000000000000002",
+      "message": "Not mine"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 91,
+    "method": "tools/call",
+    "params": {
+     "name": "edit_message",
+     "arguments": {
+      "post_id": "nopost00000000000000000000",
+      "message": "Nothing"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 92,
+    "method": "tools/call",
+    "params": {
+     "name": "add_reaction",
+     "arguments": {
+      "post_id": "post0000000000000000000001",
+      "emoji": ":thumbsup:"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 93,
+    "method": "tools/call",
+    "params": {
+     "name": "add_reaction",
+     "arguments": {
+      "post_id": "post0000000000000000000002",
+      "emoji": " white_check_mark "
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 94,
+    "method": "tools/call",
+    "params": {
+     "name": "add_reaction",
+     "arguments": {
+      "post_id": "nopost00000000000000000000",
+      "emoji": "x"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 95,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square",
+      "limit": 3
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 64,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000001\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000001"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Hello from the agent"
+      }
+     ],
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 65,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a @bob como @alice.\npost_id: newpost0000000000000000002\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000002"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> @bob (post newpost0000000000000000002)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "dmalicebob0000000000000000",
+       "message": "Direct hello"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 66,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a grupo alice, bob, carol como @alice.\npost_id: newpost0000000000000000003\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000003"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> grupo alice, bob, carol (post newpost0000000000000000003)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "GET /api/v4/users/username/carol",
+      null
+     ],
+     [
+      "POST /api/v4/channels/group",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000",
+       "carol000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "gmalicebobcarol00000000000",
+       "message": "Group hello"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 67,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a @carol como @alice.\npost_id: newpost0000000000000000005\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000005"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> @carol (post newpost0000000000000000005)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/carol",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "alice000000000000000000000",
+       "carol000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "newdm000000000000000000004",
+       "message": "First direct message"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 68,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a grupo alice, bob, frank como @alice.\npost_id: newpost0000000000000000007\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000007"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> grupo alice, bob, frank (post newpost0000000000000000007)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "GET /api/v4/users/username/frank",
+      null
+     ],
+     [
+      "POST /api/v4/channels/group",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000",
+       "frank000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "newgm000000000000000000006",
+       "message": "A brand new group"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 69,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a @alice como @alice.\npost_id: newpost0000000000000000009\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000009"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> @alice (post newpost0000000000000000009)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/alice",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "alice000000000000000000000",
+       "alice000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "newdm000000000000000000008",
+       "message": "Note to self"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 70,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000010\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000010"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000010)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/posts/post0000000000000000000001",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Thread reply",
+       "root_id": "post0000000000000000000001"
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 71,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000011\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000011"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000011)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/posts/post0000000000000000000002",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Reply to a reply",
+       "root_id": "post0000000000000000000001"
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 72,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: El mensaje al que respondes está en otro canal"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/posts/post0000000000000000000006",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 73,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Mattermost 404 en GET /posts/nopost00000000000000000000: Post not found"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/posts/nopost00000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 74,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: El mensaje está vacío"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 75,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: El mensaje está vacío"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 76,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000013\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000013"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000013)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "attachment.txt",
+        "content_type": "text/plain",
+        "size": 33,
+        "sha256": "862039823d0e612b1b59afd25866b1ca557338c36af1f0b0f84bd44282154f2d"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "With a local file",
+       "file_ids": [
+        "newfile0000000000000000012"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 77,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000015\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000015"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000015)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "attachment.txt",
+        "content_type": "text/plain",
+        "size": 33,
+        "sha256": "862039823d0e612b1b59afd25866b1ca557338c36af1f0b0f84bd44282154f2d"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "",
+       "file_ids": [
+        "newfile0000000000000000014"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 78,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000018\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000018"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000018)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "attachment.txt",
+        "content_type": "text/plain",
+        "size": 33,
+        "sha256": "862039823d0e612b1b59afd25866b1ca557338c36af1f0b0f84bd44282154f2d"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "note.txt",
+        "content_type": "text/plain",
+        "size": 5,
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Two files",
+       "file_ids": [
+        "newfile0000000000000000016",
+        "newfile0000000000000000017"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 79,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No existe el fichero /nonexistent-dir-for-tests/missing.txt"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 80,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: content_base64 inválido en bad.txt"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 81,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Formato de adjunto no válido"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 82,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000020\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000020"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000020)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "fichero",
+        "content_type": "application/octet-stream",
+        "size": 5,
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "No filename",
+       "file_ids": [
+        "newfile0000000000000000019"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 83,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000022\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000022"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000022)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "fichero",
+        "content_type": "application/octet-stream",
+        "size": 5,
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Odd filename",
+       "file_ids": [
+        "newfile0000000000000000021"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 84,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: big.bin supera los 20 MB"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 85,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000024\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000024"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000024)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "big.bin",
+        "content_type": "application/octet-stream",
+        "size": 20971520,
+        "sha256": "cd52d81e25f372e6fa4db2c0dfceb59862c1969cab17096da352b34950c973cc"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Just under the limit",
+       "file_ids": [
+        "newfile0000000000000000023"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 86,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No encuentro el canal 'does-not-exist' (o no eres miembro)"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/does-not-exist",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 87,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~secret-plans como @alice.\npost_id: newpost0000000000000000025\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000025"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~secret-plans (post newpost0000000000000000025)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/secret-plans",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chansecret0000000000000000",
+       "message": "With team"
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 88,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No encuentro el canal 'chansecondchat000000000000' (o no eres miembro)"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/channels/chansecondchat000000000000",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/chansecondchat000000000000",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 89,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Mensaje post0000000000000000000001 editado."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "edit_message por @alice (post post0000000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "PUT /api/v4/posts/post0000000000000000000001/patch",
+      {
+       "message": "Edited text"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 90,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Mattermost 403 en PUT /posts/post0000000000000000000002/patch: You do not have the appropriate permissions."
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "PUT /api/v4/posts/post0000000000000000000002/patch",
+      {
+       "message": "Not mine"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 91,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Mattermost 404 en PUT /posts/nopost00000000000000000000/patch: Post not found"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "PUT /api/v4/posts/nopost00000000000000000000/patch",
+      {
+       "message": "Nothing"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 92,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Reacción :thumbsup: añadida."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/reactions",
+      {
+       "user_id": "alice000000000000000000000",
+       "post_id": "post0000000000000000000001",
+       "emoji_name": "thumbsup"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 93,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Reacción :white_check_mark: añadida."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/reactions",
+      {
+       "user_id": "alice000000000000000000000",
+       "post_id": "post0000000000000000000002",
+       "emoji_name": "white_check_mark"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 94,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Mattermost 404 en POST /reactions: Post not found"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/reactions",
+      {
+       "user_id": "alice000000000000000000000",
+       "post_id": "nopost00000000000000000000",
+       "emoji_name": "x"
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 95,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 13:19 UTC] @alice (post newpost0000000000000000020) [+1 adjunto(s)]:\nNo filename\n\n[2026-01-01 13:21 UTC] @alice (post newpost0000000000000000022) [+1 adjunto(s)]:\nOdd filename\n\n[2026-01-01 13:23 UTC] @alice (post newpost0000000000000000024) [+1 adjunto(s)]:\nJust under the limit"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=3",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "read-only",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>",
+   "MATTERMOST_READ_ONLY": "1"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 96,
+    "method": "tools/list"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 97,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Should not go out"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 98,
+    "method": "tools/call",
+    "params": {
+     "name": "edit_message",
+     "arguments": {
+      "post_id": "post0000000000000000000001",
+      "message": "Should not change"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 99,
+    "method": "tools/call",
+    "params": {
+     "name": "add_reaction",
+     "arguments": {
+      "post_id": "post0000000000000000000001",
+      "emoji": "thumbsup"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 100,
+    "method": "tools/call",
+    "params": {
+     "name": "whoami",
+     "arguments": {}
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 96,
+     "result": {
+      "tools": [
+       {
+        "name": "whoami",
+        "description": "Devuelve el usuario de Mattermost en cuyo nombre actúa este conector y sus equipos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {}
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "list_channels",
+        "description": "Lista los canales en los que soy miembro (públicos, privados, directos y grupos).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "type": "string",
+           "description": "Nombre del equipo (opcional)"
+          },
+          "filter": {
+           "type": "string",
+           "description": "Texto para filtrar por nombre (opcional)"
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "find_people",
+        "description": "<<find_people description: reworded in 0.4.0>>",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "description": "Nombre, puesto, departamento o extensión"
+          },
+          "skill": {
+           "type": "string",
+           "description": "Tema: quién sabe de esto (en lugar de query)"
+          },
+          "department": {
+           "type": "string",
+           "description": "Miembros de este departamento (en lugar de query)"
+          },
+          "absent_today": {
+           "type": "boolean",
+           "description": "true = quién está ausente hoy"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 15,
+           "maximum": 50
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_users",
+        "description": "Busca usuarios por nombre, apellido o username para saber a quién escribir.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "term": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "term"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_messages",
+        "description": "Lee los últimos mensajes de un canal o conversación directa.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20,
+           "maximum": 200
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_thread",
+        "description": "Lee un hilo completo a partir del id de cualquiera de sus mensajes.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_messages",
+        "description": "Busca mensajes con la sintaxis de Mattermost (from:, in:, after:, \"frase\"...).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "terms": {
+           "type": "string"
+          },
+          "team": {
+           "type": "string"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20
+          }
+         },
+         "required": [
+          "terms"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       }
+      ]
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 97,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: send_message"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 98,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: edit_message"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 99,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: add_reaction"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 100,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @alice — Alice Example\nServidor: https://chat.example.com\nEquipos: Main Team (main)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "signature",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>",
+   "MATTERMOST_SIGNATURE": "_(vía agente)_"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 101,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "Signed message"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 102,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "town-square",
+      "message": "",
+      "files": [
+       {
+        "filename": "note.txt",
+        "content_base64": "aGVsbG8="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 101,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000001\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000001"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Signed message\n\n_(vía agente)_"
+      }
+     ],
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 102,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000003\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000003"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000003)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "note.txt",
+        "content_type": "text/plain",
+        "size": 5,
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "\n\n_(vía agente)_",
+       "file_ids": [
+        "newfile0000000000000000002"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-team",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokencarol0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>",
+   "MATTERMOST_TEAM": "second"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 103,
+    "method": "tools/call",
+    "params": {
+     "name": "whoami",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 104,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 105,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 106,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "main/town-square",
+      "limit": 1
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 107,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square",
+      "team": "main",
+      "limit": 1
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 108,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "hello"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 109,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "second-chat",
+      "message": "To the second team"
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 103,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @carol — Carol Example\nServidor: https://chat.example.com\nEquipos: Main Team (main), Second Team (second)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 104,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo second:\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~second-chat  [público]  Second Chat  (id chansecondchat000000000000)\n~town-square  [público]  Town Square  (id chansecondtown000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teamsecond0000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 105,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n(sin mensajes)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teamsecond0000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chansecondtown000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 106,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=1",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "alice000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 107,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=1",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 108,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "[2026-01-01 12:09 UTC] @carol (post post0000000000000000000009):\nHello second team\n\n[2026-01-01 12:08 UTC] @carol (post post0000000000000000000008):\nHello group"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/teams/teamsecond0000000000000000/posts/search",
+      {
+       "terms": "hello",
+       "is_or_search": false,
+       "per_page": 20,
+       "page": 0
+      }
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 109,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~second-chat como @carol.\npost_id: newpost0000000000000000001\nEnlace: https://chat.example.com/second/pl/newpost0000000000000000001"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @carol -> ~second-chat (post newpost0000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teamsecond0000000000000000/channels/name/second-chat",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chansecondchat000000000000",
+       "message": "To the second team"
+      }
+     ],
+     [
+      "GET /api/v4/teams/teamsecond0000000000000000",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "several-teams",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokencarol0000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 110,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 111,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {
+      "team": "second"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 112,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "second-chat"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 113,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "Second Chat"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 114,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square",
+      "limit": 1
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 115,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "hello"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 116,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@alice",
+      "message": "Hello Alice"
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 110,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Tienes varios equipos; indica 'team'. Equipos: main, second"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 111,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo second:\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~second-chat  [público]  Second Chat  (id chansecondchat000000000000)\n~town-square  [público]  Town Square  (id chansecondtown000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams/teamsecond0000000000000000/channels",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 112,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~second-chat:\n\n[2026-01-01 12:09 UTC] @carol (post post0000000000000000000009):\nHello second team"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/second-chat",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teamsecond0000000000000000/channels/name/second-chat",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chansecondchat000000000000/posts?per_page=20",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "carol000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 113,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~second-chat:\n\n[2026-01-01 12:09 UTC] @carol (post post0000000000000000000009):\nHello second team"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/Second%20Chat",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teamsecond0000000000000000/channels/name/Second%20Chat",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teamsecond0000000000000000/channels",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chansecondchat000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 114,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "~town-square:\n\n[2026-01-01 12:05 UTC] @alice (post post0000000000000000000005) (respuesta a post0000000000000000000001):\nSecond reply"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "GET /api/v4/channels/chantown000000000000000000/posts?per_page=1",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "alice000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 115,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Tienes varios equipos; indica 'team'. Equipos: main, second"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 116,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a @alice como @carol.\npost_id: newpost0000000000000000002\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000002"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @carol -> @alice (post newpost0000000000000000002)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/alice",
+      null
+     ],
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "carol000000000000000000000",
+       "alice000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "newdm000000000000000000001",
+       "message": "Hello Alice"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "no-teams",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenerin00000000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 117,
+    "method": "tools/call",
+    "params": {
+     "name": "whoami",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 118,
+    "method": "tools/call",
+    "params": {
+     "name": "list_channels",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 119,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "town-square"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 120,
+    "method": "tools/call",
+    "params": {
+     "name": "search_messages",
+     "arguments": {
+      "terms": "hello"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 121,
+    "method": "tools/call",
+    "params": {
+     "name": "send_message",
+     "arguments": {
+      "channel": "@alice",
+      "message": "Hello from outside"
+     }
+    }
+   }
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 117,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @erin\nServidor: https://chat.example.com\nEquipos: "
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 118,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Tu usuario no pertenece a ningún equipo"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 119,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: No encuentro el canal 'town-square' (o no eres miembro)"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 120,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Tu usuario no pertenece a ningún equipo"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 121,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a @alice como @erin.\npost_id: newpost0000000000000000002\nEnlace: https://chat.example.com//pl/newpost0000000000000000002"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @erin -> @alice (post newpost0000000000000000002)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/alice",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "erin0000000000000000000000",
+       "alice000000000000000000000"
+      ]
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "newdm000000000000000000001",
+       "message": "Hello from outside"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rejected-token",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MATTERMOST_TOKEN": "tokenunknown00000000000000",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "input": [
+   {
+    "jsonrpc": "2.0",
+    "id": 122,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2025-06-18"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 123,
+    "method": "tools/list"
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 124,
+    "method": "tools/call",
+    "params": {
+     "name": "whoami",
+     "arguments": {}
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 125,
+    "method": "tools/call",
+    "params": {
+     "name": "find_people",
+     "arguments": {
+      "query": "example"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 126,
+    "method": "tools/call",
+    "params": {
+     "name": "read_messages",
+     "arguments": {
+      "channel": "@bob"
+     }
+    }
+   },
+   [
+    {
+     "jsonrpc": "2.0",
+     "id": 127,
+     "method": "ping"
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 128,
+     "method": "tools/call",
+     "params": {
+      "name": "whoami",
+      "arguments": {}
+     }
+    }
+   ]
+  ],
+  "exit": null,
+  "startup_log": [
+   "modo stdio listo"
+  ],
+  "steps": [
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 122,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 123,
+     "result": {
+      "tools": [
+       {
+        "name": "whoami",
+        "description": "Devuelve el usuario de Mattermost en cuyo nombre actúa este conector y sus equipos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {}
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "list_channels",
+        "description": "Lista los canales en los que soy miembro (públicos, privados, directos y grupos).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "type": "string",
+           "description": "Nombre del equipo (opcional)"
+          },
+          "filter": {
+           "type": "string",
+           "description": "Texto para filtrar por nombre (opcional)"
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "find_people",
+        "description": "<<find_people description: reworded in 0.4.0>>",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "description": "Nombre, puesto, departamento o extensión"
+          },
+          "skill": {
+           "type": "string",
+           "description": "Tema: quién sabe de esto (en lugar de query)"
+          },
+          "department": {
+           "type": "string",
+           "description": "Miembros de este departamento (en lugar de query)"
+          },
+          "absent_today": {
+           "type": "boolean",
+           "description": "true = quién está ausente hoy"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 15,
+           "maximum": 50
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_users",
+        "description": "Busca usuarios por nombre, apellido o username para saber a quién escribir.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "term": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "term"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_messages",
+        "description": "Lee los últimos mensajes de un canal o conversación directa.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20,
+           "maximum": 200
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_thread",
+        "description": "Lee un hilo completo a partir del id de cualquiera de sus mensajes.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_messages",
+        "description": "Busca mensajes con la sintaxis de Mattermost (from:, in:, after:, \"frase\"...).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "terms": {
+           "type": "string"
+          },
+          "team": {
+           "type": "string"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20
+          }
+         },
+         "required": [
+          "terms"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "send_message",
+        "description": "Envía un mensaje a un canal, a un usuario (DM) o a un grupo, EN NOMBRE DEL USUARIO autenticado. Admite Markdown, respuestas en hilo y adjuntos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "message": {
+           "type": "string",
+           "description": "Texto (Markdown). Usa @usuario para mencionar."
+          },
+          "reply_to": {
+           "type": "string",
+           "description": "Id de un mensaje para responder en su hilo (opcional)"
+          },
+          "files": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Rutas de ficheros locales a adjuntar (opcional, máx. 10)"
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false,
+         "openWorldHint": true
+        }
+       },
+       {
+        "name": "edit_message",
+        "description": "Edita el texto de un mensaje propio.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "add_reaction",
+        "description": "Añade una reacción con emoji a un mensaje (p. ej. 'thumbsup', 'white_check_mark').",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "emoji": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "emoji"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false
+        }
+       }
+      ]
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 124,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Sesión de Mattermost no válida o caducada"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 125,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Sesión de Mattermost no válida o caducada"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=15&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": 126,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Sesión de Mattermost no válida o caducada"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ]
+    ]
+   },
+   {
+    "output": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Sesión de Mattermost no válida o caducada"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "missing-url",
+  "env": {
+   "MATTERMOST_TOKEN": "tokenalice0000000000000000"
+  },
+  "input": [],
+  "exit": "Falta MATTERMOST_URL",
+  "startup_log": [],
+  "steps": []
+ },
+ {
+  "name": "missing-token",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com"
+  },
+  "input": [],
+  "exit": "Falta MATTERMOST_TOKEN",
+  "startup_log": [],
+  "steps": []
+ }
+]

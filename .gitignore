@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration: never commit real URLs or tokens
+.env
+.env.*
+compose.yaml
+compose.override.yaml
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp

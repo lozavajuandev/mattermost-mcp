@@ -1,0 +1,4998 @@
+[
+ {
+  "name": "endpoints",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "OPTIONS",
+    "path": "/mcp"
+   },
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource/mcp",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource?x=1",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/mcp",
+    "headers": {
+     "Accept": "text/html,application/xhtml+xml"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "/mcp",
+    "headers": {
+     "Accept": "application/json, text/event-stream"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "/mcp?x=1",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/nope",
+    "headers": {
+     "Accept": "text/html"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "/health",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/mcp/health",
+    "headers": {}
+   },
+   {
+    "method": "DELETE",
+    "path": "/mcp"
+   },
+   {
+    "method": "DELETE",
+    "path": "/nope"
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 204,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "text": "",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "258"
+     ]
+    ],
+    "json": {
+     "resource": "https://chat.example.com/mcp",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://chat.example.com/mcp"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "258"
+     ]
+    ],
+    "json": {
+     "resource": "https://chat.example.com/mcp",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://chat.example.com/mcp"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "258"
+     ]
+    ],
+    "json": {
+     "resource": "https://chat.example.com/mcp",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://chat.example.com/mcp"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "1286"
+     ]
+    ],
+    "text": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Conector MCP de Mattermost</title>\n<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1f2328;background:#fff}\ncode,pre{background:#f3f4f6;border-radius:6px}code{padding:2px 5px}pre{padding:12px;overflow-x:auto}\n@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}code,pre{background:#161b22}}</style></head><body>\n<h1>Conector MCP de Mattermost</h1>\n<p>Permite que tu agente de IA lea y envíe mensajes en <a href=\"https://chat.example.com\">chat.example.com</a> <strong>con tu nombre</strong>.\nHace falta iniciar sesión con tu cuenta de Mattermost; sin ella no se puede usar.</p>\n<h2>URL del servidor</h2><pre>https://chat.example.com/mcp</pre>\n<h2>Claude, ChatGPT y clientes con OAuth</h2>\n<p>Añade un conector personalizado con esa URL. Al conectar se abrirá el login de Mattermost para autorizarlo.</p>\n<h2>Grok y clientes con cabecera fija</h2>\n<p>Crea un <em>token de acceso personal</em> en Mattermost (Perfil → Seguridad) y úsalo como\n<code>Authorization: Bearer &lt;token&gt;</code>. Quien tenga ese token escribe como tú: revócalo si se filtra.</p>\n</body></html>",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 405,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Allow",
+      "POST, DELETE"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "69"
+     ]
+    ],
+    "json": {
+     "error": "Este servidor solo acepta POST (Streamable HTTP sin SSE)"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 405,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Allow",
+      "POST, DELETE"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "69"
+     ]
+    ],
+    "json": {
+     "error": "Este servidor solo acepta POST (Streamable HTTP sin SSE)"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 404,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "26"
+     ]
+    ],
+    "json": {
+     "error": "no encontrado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "36"
+     ]
+    ],
+    "json": {
+     "status": "ok",
+     "version": "<<version>>"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "36"
+     ]
+    ],
+    "json": {
+     "status": "ok",
+     "version": "<<version>>"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 204,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "text": "",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 404,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "text": "",
+    "log": [],
+    "upstream": []
+   }
+  ]
+ },
+ {
+  "name": "authentication",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {},
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 129,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer short"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 130,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Basic dXNlcjpwYXNzd29yZHBhc3N3b3Jk"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 131,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenunknown00000000000000",
+     "X-Forwarded-For": "203.0.113.7, 198.51.100.9"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 132,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenunknown00000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 133,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokendave00000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 134,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenbroken000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 135,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/nope",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 136,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/nope",
+    "headers": {},
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 137,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "bearer   tokenalice0000000000000000  "
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 138,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenfrank0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 139,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2025-06-18"
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenfrank0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 140,
+     "method": "tools/call",
+     "params": {
+      "name": "whoami",
+      "arguments": {}
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenfrank0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 141,
+     "method": "ping"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Inicia sesion con tu cuenta de Mattermost\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "93"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Inicia sesión con tu cuenta de Mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Inicia sesion con tu cuenta de Mattermost\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "93"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Inicia sesión con tu cuenta de Mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Inicia sesion con tu cuenta de Mattermost\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "93"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Inicia sesión con tu cuenta de Mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Token de Mattermost no valido o caducado\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "92"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Token de Mattermost no válido o caducado"
+    },
+    "canonical_json": true,
+    "log": [
+     "token rechazado desde 198.51.100.9"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Token de Mattermost no valido o caducado\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "92"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Token de Mattermost no válido o caducado"
+    },
+    "canonical_json": true,
+    "log": [
+     "token rechazado desde 127.0.0.1"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Usuario desactivado\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "70"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Usuario desactivado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 502,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "66"
+     ]
+    ],
+    "json": {
+     "error": "Mattermost 500 en GET /users/me: The database is down"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 404,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "26"
+     ]
+    ],
+    "json": {
+     "error": "no encontrado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 404,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "26"
+     ]
+    ],
+    "json": {
+     "error": "no encontrado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 138,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Mcp-Session-Id",
+      "<<session-id>>"
+     ],
+     [
+      "Content-Length",
+      "408"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 139,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "sesión iniciada por @frank desde 127.0.0.1 (?)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Sesion de Mattermost caducada\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "81"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Sesión de Mattermost caducada"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 141,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "json-rpc",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "X-Forwarded-For": "203.0.113.7, 198.51.100.9"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 142,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "golden-client",
+       "version": "<<version>>"
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 143,
+     "method": "initialize"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 144,
+     "method": "tools/list"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "method": "notifications/initialized"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 145,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 146,
+     "method": "does/not/exist"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "Content-Type": "application/json"
+    },
+    "text": "{not json"
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": 5
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": [
+     {
+      "jsonrpc": "2.0",
+      "id": 147,
+      "method": "ping"
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/cancelled"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 148,
+      "method": "tools/call",
+      "params": {
+       "name": "whoami",
+       "arguments": {}
+      }
+     }
+    ]
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": [
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/cancelled"
+     }
+    ]
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 149,
+     "method": "tools/call",
+     "params": {
+      "name": "whoami",
+      "arguments": {}
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokencarol0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 150,
+     "method": "tools/call",
+     "params": {
+      "name": "whoami",
+      "arguments": {}
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 151,
+     "method": "tools/call",
+     "params": {
+      "name": "list_channels",
+      "arguments": {}
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 152,
+     "method": "tools/call",
+     "params": {
+      "name": "read_messages",
+      "arguments": {
+       "channel": "@bob"
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 153,
+     "method": "tools/call",
+     "params": {
+      "name": "find_people",
+      "arguments": {
+       "query": "example",
+       "limit": 1
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 154,
+     "method": "tools/call",
+     "params": {
+      "name": "send_message",
+      "arguments": {
+       "channel": "town-square",
+       "message": "Hello over HTTP"
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 155,
+     "method": "tools/call",
+     "params": {
+      "name": "send_message",
+      "arguments": {
+       "channel": "town-square",
+       "message": "A local path",
+       "files": [
+        "/etc/hosts"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 156,
+     "method": "tools/call",
+     "params": {
+      "name": "send_message",
+      "arguments": {
+       "channel": "town-square",
+       "message": "With an attachment",
+       "files": [
+        {
+         "filename": "note.txt",
+         "content_base64": "aGVsbG8="
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 157,
+     "method": "tools/call",
+     "params": {
+      "name": "send_message",
+      "arguments": {
+       "channel": "town-square",
+       "message": "Too big",
+       "files": [
+        {
+         "filename": "big.bin",
+         "content_base64": "<<zeros-base64:20971521>>"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 158,
+     "method": "tools/call",
+     "params": {
+      "name": "edit_message",
+      "arguments": {
+       "post_id": "post0000000000000000000001",
+       "message": "Edited over HTTP"
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 159,
+     "method": "tools/call",
+     "params": {
+      "name": "add_reaction",
+      "arguments": {
+       "post_id": "post0000000000000000000001",
+       "emoji": "thumbsup"
+      }
+     }
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "Content-Length": "31457281"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "Content-Length": "abc"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "Content-Length": "-1"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Mcp-Session-Id",
+      "<<session-id>>"
+     ],
+     [
+      "Content-Length",
+      "408"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 142,
+     "result": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "sesión iniciada por @alice desde 198.51.100.9 (golden-client)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Mcp-Session-Id",
+      "<<session-id>>"
+     ],
+     [
+      "Content-Length",
+      "408"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 143,
+     "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+       "tools": {
+        "listChanged": false
+       }
+      },
+      "serverInfo": {
+       "name": "mattermost-mcp",
+       "version": "<<version>>"
+      },
+      "instructions": "Conector de Mattermost. Todo lo que envíes sale con el nombre del usuario autenticado: redacta como él y confirma con el usuario antes de escribir a otras personas si no te lo pidió explícitamente."
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "sesión iniciada por @alice desde 127.0.0.1 (?)"
+    ],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "<<length: depends on the find_people description>>"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 144,
+     "result": {
+      "tools": [
+       {
+        "name": "whoami",
+        "description": "Devuelve el usuario de Mattermost en cuyo nombre actúa este conector y sus equipos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {}
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "list_channels",
+        "description": "Lista los canales en los que soy miembro (públicos, privados, directos y grupos).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "type": "string",
+           "description": "Nombre del equipo (opcional)"
+          },
+          "filter": {
+           "type": "string",
+           "description": "Texto para filtrar por nombre (opcional)"
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "find_people",
+        "description": "<<find_people description: reworded in 0.4.0>>",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "description": "Nombre, puesto, departamento o extensión"
+          },
+          "skill": {
+           "type": "string",
+           "description": "Tema: quién sabe de esto (en lugar de query)"
+          },
+          "department": {
+           "type": "string",
+           "description": "Miembros de este departamento (en lugar de query)"
+          },
+          "absent_today": {
+           "type": "boolean",
+           "description": "true = quién está ausente hoy"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 15,
+           "maximum": 50
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_users",
+        "description": "Busca usuarios por nombre, apellido o username para saber a quién escribir.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "term": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "term"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_messages",
+        "description": "Lee los últimos mensajes de un canal o conversación directa.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20,
+           "maximum": 200
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_thread",
+        "description": "Lee un hilo completo a partir del id de cualquiera de sus mensajes.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_messages",
+        "description": "Busca mensajes con la sintaxis de Mattermost (from:, in:, after:, \"frase\"...).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "terms": {
+           "type": "string"
+          },
+          "team": {
+           "type": "string"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20
+          }
+         },
+         "required": [
+          "terms"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "send_message",
+        "description": "Envía un mensaje a un canal, a un usuario (DM) o a un grupo, EN NOMBRE DEL USUARIO autenticado. Admite Markdown, respuestas en hilo y adjuntos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "message": {
+           "type": "string",
+           "description": "Texto (Markdown). Usa @usuario para mencionar."
+          },
+          "reply_to": {
+           "type": "string",
+           "description": "Id de un mensaje para responder en su hilo (opcional)"
+          },
+          "files": {
+           "type": "array",
+           "description": "Adjuntos (opcional, máx. 10, 20 MB cada uno)",
+           "items": {
+            "type": "object",
+            "properties": {
+             "filename": {
+              "type": "string"
+             },
+             "content_base64": {
+              "type": "string",
+              "description": "Contenido en base64"
+             }
+            },
+            "required": [
+             "filename",
+             "content_base64"
+            ]
+           }
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false,
+         "openWorldHint": true
+        }
+       },
+       {
+        "name": "edit_message",
+        "description": "Edita el texto de un mensaje propio.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "message"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "add_reaction",
+        "description": "Añade una reacción con emoji a un mensaje (p. ej. 'thumbsup', 'white_check_mark').",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          },
+          "emoji": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id",
+          "emoji"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": false,
+         "destructiveHint": false
+        }
+       }
+      ]
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 202,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "text": "",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 145,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "107"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 146,
+     "error": {
+      "code": -32601,
+      "message": "Método no soportado: does/not/exist"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 400,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "86"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32700,
+      "message": "JSON inválido"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "91"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "Petición inválida"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "91"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "Petición inválida"
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "248"
+     ]
+    ],
+    "json": [
+     {
+      "jsonrpc": "2.0",
+      "id": 147,
+      "result": {}
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 148,
+      "result": {
+       "content": [
+        {
+         "type": "text",
+         "text": "Actúo como @alice — Alice Example\nServidor: https://chat.example.com\nEquipos: Main Team (main)"
+        }
+       ],
+       "isError": false
+      }
+     }
+    ],
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 202,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "0"
+     ]
+    ],
+    "text": "",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "201"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 149,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @alice — Alice Example\nServidor: https://chat.example.com\nEquipos: Main Team (main)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "223"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 150,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Actúo como @carol — Carol Example\nServidor: https://chat.example.com\nEquipos: Main Team (main), Second Team (second)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "555"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 151,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Equipo main:\n@bob  [directo]    (id dmalicebob0000000000000000)\ngrupo alice, bob, carol  [grupo]  alice, bob, carol  (id gmalicebobcarol00000000000)\n~empty-room  [público]  Empty Room  (id chanempty00000000000000000)\n~abcdefghijklmnopqrstuvwxyz  [público]  Id Lookalike  (id chanidlike0000000000000000)\n~town-square  [público]  Town Square  (id chantown000000000000000000)\n~secret-plans  [privado]  Secret Plans  (id chansecret0000000000000000)"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ],
+     [
+      "GET /api/v4/users/me/teams/teammain000000000000000000/channels",
+      null
+     ],
+     [
+      "POST /api/v4/users/ids",
+      [
+       "bob00000000000000000000000"
+      ]
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "183"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 152,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "@bob:\n\n[2026-01-01 12:07 UTC] @bob (post post0000000000000000000007):\nHi Alice"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/username/bob",
+      null
+     ],
+     [
+      "POST /api/v4/channels/direct",
+      [
+       "alice000000000000000000000",
+       "bob00000000000000000000000"
+      ]
+     ],
+     [
+      "GET /api/v4/channels/dmalicebob0000000000000000/posts?per_page=20",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "340"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 153,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "4 resultado(s):\n- Alice Example | @alice | Engineer | Engineering | responsable: Carol Example (@carol) | tel: 101 | móvil: 555-0100 | correo: mailbox-of-alice | sede: Head office | AUSENTE hasta 2026-01-15 | sabe de: python, mattermost"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET <<people-path>>?limit=1&q=example",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "243"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 154,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000001\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000001"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "Hello over HTTP"
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "173"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 155,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: En este servidor los adjuntos van como {filename, content_base64}"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "243"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 156,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Enviado a ~town-square como @alice.\npost_id: newpost0000000000000000003\nEnlace: https://chat.example.com/main/pl/newpost0000000000000000003"
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "send_message por @alice -> ~town-square (post newpost0000000000000000003)"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me/teams",
+      null
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000/channels/name/town-square",
+      null
+     ],
+     [
+      "POST /api/v4/files",
+      {
+       "multipart": {
+        "channel_id": "chantown000000000000000000",
+        "field": "files",
+        "filename": "note.txt",
+        "content_type": "text/plain",
+        "size": 5,
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+       }
+      }
+     ],
+     [
+      "POST /api/v4/posts",
+      {
+       "channel_id": "chantown000000000000000000",
+       "message": "With an attachment",
+       "file_ids": [
+        "newfile0000000000000000002"
+       ]
+      }
+     ],
+     [
+      "GET /api/v4/teams/teammain000000000000000000",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "132"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 157,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: big.bin supera los 20 MB"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "145"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 158,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Mensaje post0000000000000000000001 editado."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [
+     "edit_message por @alice (post post0000000000000000000001)"
+    ],
+    "upstream": [
+     [
+      "PUT /api/v4/posts/post0000000000000000000001/patch",
+      {
+       "message": "Edited over HTTP"
+      }
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "132"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 159,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Reacción :thumbsup: añadida."
+       }
+      ],
+      "isError": false
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "POST /api/v4/reactions",
+      {
+       "user_id": "alice000000000000000000000",
+       "post_id": "post0000000000000000000001",
+       "emoji_name": "thumbsup"
+      }
+     ]
+    ]
+   },
+   {
+    "status": 413,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Connection",
+      "close"
+     ],
+     [
+      "Content-Length",
+      "39"
+     ]
+    ],
+    "json": {
+     "error": "Petición demasiado grande"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 413,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Connection",
+      "close"
+     ],
+     [
+      "Content-Length",
+      "39"
+     ]
+    ],
+    "json": {
+     "error": "Petición demasiado grande"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 413,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Connection",
+      "close"
+     ],
+     [
+      "Content-Length",
+      "39"
+     ]
+    ],
+    "json": {
+     "error": "Petición demasiado grande"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   }
+  ]
+ },
+ {
+  "name": "user-rate-limit",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>",
+   "MCP_RATE_LIMIT": "2"
+  },
+  "exchanges": [
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 160,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 161,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 162,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenbob000000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 163,
+     "method": "ping"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 160,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 161,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 429,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Retry-After",
+      "60"
+     ],
+     [
+      "Content-Length",
+      "44"
+     ]
+    ],
+    "json": {
+     "error": "Límite de peticiones alcanzado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 163,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "failed-tokens",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenunknown00000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 164,
+     "method": "ping"
+    },
+    "repeat": 30
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenunknown00000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 165,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 166,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000",
+     "X-Forwarded-For": "198.51.100.9"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 167,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 168,
+     "method": "ping"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Token de Mattermost no valido o caducado\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "92"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Token de Mattermost no válido o caducado"
+    },
+    "canonical_json": true,
+    "log": [
+     "token rechazado desde 127.0.0.1"
+    ],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 429,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Retry-After",
+      "60"
+     ],
+     [
+      "Content-Length",
+      "32"
+     ]
+    ],
+    "json": {
+     "error": "Demasiados intentos"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 429,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Retry-After",
+      "60"
+     ],
+     [
+      "Content-Length",
+      "32"
+     ]
+    ],
+    "json": {
+     "error": "Demasiados intentos"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 167,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 168,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   }
+  ]
+ },
+ {
+  "name": "read-only",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/mcp",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>",
+   "MATTERMOST_READ_ONLY": "true"
+  },
+  "exchanges": [
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 169,
+     "method": "tools/list"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 170,
+     "method": "tools/call",
+     "params": {
+      "name": "send_message",
+      "arguments": {
+       "channel": "town-square",
+       "message": "Should not go out"
+      }
+     }
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/mcp  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "<<length: depends on the find_people description>>"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 169,
+     "result": {
+      "tools": [
+       {
+        "name": "whoami",
+        "description": "Devuelve el usuario de Mattermost en cuyo nombre actúa este conector y sus equipos.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {}
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "list_channels",
+        "description": "Lista los canales en los que soy miembro (públicos, privados, directos y grupos).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "type": "string",
+           "description": "Nombre del equipo (opcional)"
+          },
+          "filter": {
+           "type": "string",
+           "description": "Texto para filtrar por nombre (opcional)"
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "find_people",
+        "description": "<<find_people description: reworded in 0.4.0>>",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "description": "Nombre, puesto, departamento o extensión"
+          },
+          "skill": {
+           "type": "string",
+           "description": "Tema: quién sabe de esto (en lugar de query)"
+          },
+          "department": {
+           "type": "string",
+           "description": "Miembros de este departamento (en lugar de query)"
+          },
+          "absent_today": {
+           "type": "boolean",
+           "description": "true = quién está ausente hoy"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 15,
+           "maximum": 50
+          }
+         }
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_users",
+        "description": "Busca usuarios por nombre, apellido o username para saber a quién escribir.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "term": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "term"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_messages",
+        "description": "Lee los últimos mensajes de un canal o conversación directa.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "channel": {
+           "type": "string",
+           "description": "Canal destino. Formatos: '@usuario' (mensaje directo), '@ana,@luis' (grupo), 'nombre-canal' o '~nombre-canal', 'equipo/nombre-canal', el nombre visible, o el id."
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20,
+           "maximum": 200
+          },
+          "team": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "channel"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "read_thread",
+        "description": "Lee un hilo completo a partir del id de cualquiera de sus mensajes.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "post_id": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "post_id"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       },
+       {
+        "name": "search_messages",
+        "description": "Busca mensajes con la sintaxis de Mattermost (from:, in:, after:, \"frase\"...).",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "terms": {
+           "type": "string"
+          },
+          "team": {
+           "type": "string"
+          },
+          "limit": {
+           "type": "integer",
+           "default": 20
+          }
+         },
+         "required": [
+          "terms"
+         ]
+        },
+        "annotations": {
+         "readOnlyHint": true
+        }
+       }
+      ]
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "159"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 170,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "Error: Herramienta desconocida o desactivada: send_message"
+       }
+      ],
+      "isError": true
+     }
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   }
+  ]
+ },
+ {
+  "name": "public-url-without-path",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://mcp.example.com/",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource/mcp",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/mcp",
+    "headers": {
+     "Accept": "text/html"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {},
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 171,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/mcp",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 172,
+     "method": "ping"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://mcp.example.com  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "248"
+     ]
+    ],
+    "json": {
+     "resource": "https://mcp.example.com",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://mcp.example.com"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "248"
+     ]
+    ],
+    "json": {
+     "resource": "https://mcp.example.com",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://mcp.example.com"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "text/html; charset=utf-8"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "1281"
+     ]
+    ],
+    "text": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Conector MCP de Mattermost</title>\n<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1f2328;background:#fff}\ncode,pre{background:#f3f4f6;border-radius:6px}code{padding:2px 5px}pre{padding:12px;overflow-x:auto}\n@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}code,pre{background:#161b22}}</style></head><body>\n<h1>Conector MCP de Mattermost</h1>\n<p>Permite que tu agente de IA lea y envíe mensajes en <a href=\"https://chat.example.com\">chat.example.com</a> <strong>con tu nombre</strong>.\nHace falta iniciar sesión con tu cuenta de Mattermost; sin ella no se puede usar.</p>\n<h2>URL del servidor</h2><pre>https://mcp.example.com</pre>\n<h2>Claude, ChatGPT y clientes con OAuth</h2>\n<p>Añade un conector personalizado con esa URL. Al conectar se abrirá el login de Mattermost para autorizarlo.</p>\n<h2>Grok y clientes con cabecera fija</h2>\n<p>Crea un <em>token de acceso personal</em> en Mattermost (Perfil → Seguridad) y úsalo como\n<code>Authorization: Bearer &lt;token&gt;</code>. Quien tenga ese token escribe como tú: revócalo si se filtra.</p>\n</body></html>",
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\", scope=\"user\", error=\"invalid_token\", error_description=\"Inicia sesion con tu cuenta de Mattermost\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "93"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Inicia sesión con tu cuenta de Mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 172,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "public-url-with-deep-path",
+  "env": {
+   "MATTERMOST_URL": "https://chat.example.com",
+   "MATTERMOST_API_URL": "<<fake>>",
+   "MCP_PUBLIC_URL": "https://chat.example.com/tools/mattermost",
+   "MATTERMOST_PEOPLE_PATH": "<<people-path>>"
+  },
+  "exchanges": [
+   {
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource/tools/mattermost",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/tools/mattermost/health",
+    "headers": {}
+   },
+   {
+    "method": "GET",
+    "path": "/mcp",
+    "headers": {}
+   },
+   {
+    "method": "POST",
+    "path": "/tools/mattermost",
+    "headers": {},
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 173,
+     "method": "ping"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "/tools/mattermost?session=1",
+    "headers": {
+     "Authorization": "Bearer tokenalice0000000000000000"
+    },
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 174,
+     "method": "ping"
+    }
+   }
+  ],
+  "startup_log": [
+   "modo http en 127.0.0.1:0  ->  público: https://chat.example.com/tools/mattermost  |  OAuth: https://chat.example.com"
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "284"
+     ]
+    ],
+    "json": {
+     "resource": "https://chat.example.com/tools/mattermost",
+     "authorization_servers": [
+      "https://chat.example.com"
+     ],
+     "scopes_supported": [
+      "user"
+     ],
+     "bearer_methods_supported": [
+      "header"
+     ],
+     "resource_name": "Mattermost",
+     "resource_documentation": "https://chat.example.com/tools/mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "36"
+     ]
+    ],
+    "json": {
+     "status": "ok",
+     "version": "<<version>>"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 404,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Content-Length",
+      "26"
+     ]
+    ],
+    "json": {
+     "error": "no encontrado"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 401,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "WWW-Authenticate",
+      "Bearer realm=\"mattermost-mcp\", resource_metadata=\"https://chat.example.com/.well-known/oauth-protected-resource/tools/mattermost\", scope=\"user\", error=\"invalid_token\", error_description=\"Inicia sesion con tu cuenta de Mattermost\""
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "93"
+     ]
+    ],
+    "json": {
+     "error": "invalid_token",
+     "error_description": "Inicia sesión con tu cuenta de Mattermost"
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": []
+   },
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Server",
+      "mattermost-mcp"
+     ],
+     [
+      "Content-Type",
+      "application/json"
+     ],
+     [
+      "Cache-Control",
+      "no-store"
+     ],
+     [
+      "X-Content-Type-Options",
+      "nosniff"
+     ],
+     [
+      "Access-Control-Allow-Origin",
+      "*"
+     ],
+     [
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version"
+     ],
+     [
+      "Access-Control-Expose-Headers",
+      "Mcp-Session-Id, WWW-Authenticate"
+     ],
+     [
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+     ],
+     [
+      "Content-Length",
+      "43"
+     ]
+    ],
+    "json": {
+     "jsonrpc": "2.0",
+     "id": 174,
+     "result": {}
+    },
+    "canonical_json": true,
+    "log": [],
+    "upstream": [
+     [
+      "GET /api/v4/users/me",
+      null
+     ]
+    ]
+   }
+  ]
+ }
+]
