@@ -97,7 +97,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(done.returncode, 0)
         for name in ("MATTERMOST_URL", "MATTERMOST_API_URL", "MATTERMOST_TOKEN", "MATTERMOST_TEAM",
                      "MATTERMOST_SIGNATURE", "MATTERMOST_READ_ONLY", "MATTERMOST_PEOPLE_PATH", "MCP_LANG",
-                     "MCP_PUBLIC_URL", "MCP_RATE_LIMIT", "--http", "--host", "--port"):
+                     "MCP_PUBLIC_URL", "MCP_RATE_LIMIT", "MCP_HOST", "MCP_PORT", "--http", "--host", "--port"):
             self.assertIn(name, done.stdout)
         self.assertIn("serve over public HTTP (multi-user, OAuth)", done.stdout)
 

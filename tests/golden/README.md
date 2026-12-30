@@ -14,7 +14,10 @@ list of requests, against the fake Mattermost of `tests/support.py`:
 `tests/test_i18n.py` replays the same requests against the current code with `MCP_LANG=es` and
 compares everything byte for byte. Three things differ from v0.3.0 by design and are masked with
 `<<...>>` markers in the recordings: the server version, the description of `find_people`, and the
-`Content-Length` of the two HTTP answers that carry that description.
+`Content-Length` of the two HTTP answers that carry that description. A fourth is in the requests
+rather than in the answers: v0.3.0 called a fixed directory path, so the recordings say
+`<<people-path>>` where it was and every session sets `MATTERMOST_PEOPLE_PATH`, which v0.3.0 did
+not have.
 
 A few answers of v0.3.0 were bugs that needed a malformed request or an unusual configuration to
 show (an empty batch, params that are not an object, a public URL without a path). The current

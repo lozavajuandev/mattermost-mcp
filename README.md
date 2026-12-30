@@ -197,7 +197,8 @@ Command line: `--http` selects the HTTP mode; `--host` and `--port` say where it
   environment of the process. In HTTP mode it arrives with each request, goes to Mattermost and is
   dropped. The only thing kept, in memory and for 60 seconds, is a SHA-256 hash of each token
   Mattermost has just accepted, next to the profile of its user, so that not every message costs an
-  extra round trip. Nothing is written to disk.
+  extra round trip. After those 60 seconds the entry is no longer used, and it is deleted the next
+  time that token is seen or anyone else signs in. Nothing is written to disk.
 - **In HTTP mode, run it behind a TLS-terminating reverse proxy and do not expose it directly.**
   The server speaks plain HTTP, so without the proxy tokens would cross the network in clear text.
   It also takes the client IP from the **last** entry of `X-Forwarded-For`, which is the one your
@@ -211,15 +212,18 @@ Command line: `--http` selects the HTTP mode; `--host` and `--port` say where it
   with `413`. In both modes: 20 MB per attachment (a larger one is refused) and 10 attachments per
   message (any beyond the tenth are ignored). The per-IP limit counts token checks against
   Mattermost: a token accepted in the last 60 seconds is not checked again and does not count.
-- **What is logged** (to stderr): who started a session, from which IP and with which client;
-  rejected tokens (the IP, never the token); who sent a message to which channel or user, and the
-  post id; who edited which post. **Never the text of a message**, never a token.
+- **What is logged** (to stderr): the startup line, with the address the server listens on and
+  the two public URLs; who started a session, from which IP and with which client; rejected tokens
+  (the IP, never the token); who sent a message to which channel or user, and the post id; who
+  edited which post; and unexpected errors, as Python names them. **Never the text of a message**,
+  never a token.
 - **What the agent can be told to do.** Messages it reads are untrusted text written by other
   people, and it can write in your name. The server tells the agent to confirm with you before
   writing to others unless you asked for it; keep your client's tool confirmations on, or set
   `MATTERMOST_READ_ONLY=1` for an agent that only reads.
 - **Ids and names coming from the agent** are validated or percent-encoded before they go into a
-  Mattermost URL, so a crafted channel or post reference cannot reach another API path.
+  Mattermost URL, and a name that is `.` or `..` is never sent, so a crafted channel or post
+  reference cannot reach another API path.
 
 To report a vulnerability see [SECURITY.md](SECURITY.md).
 
@@ -290,7 +294,7 @@ waits up to 20 seconds for the answer.
 | `absent_until` | string | Shown as given. Takes precedence over `absent` |
 | `skills` | array of strings | |
 
-Every field of a person is optional; missing ones are left out of the line.
+Every field of a person other than `name` is optional; missing ones are left out of the line.
 
 **Errors**: `401` is treated as an expired Mattermost session; `404` as "the directory is not
 available"; any other error status is reported to the agent with its code.

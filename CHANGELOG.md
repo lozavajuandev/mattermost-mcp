@@ -32,8 +32,9 @@ First public release. Earlier versions were internal and Spanish only.
 
 ### Fixed
 
-Bugs of 0.3.0 that needed a malformed request or an unusual configuration to show. They are the
-only places where `MCP_LANG=es` answers differently from 0.3.0.
+Bugs of 0.3.0 that needed a malformed request, an unusual configuration or a failing Mattermost
+to show. With `MCP_LANG=es`, these and the items under "Changed" are the only differences from
+0.3.0.
 
 - **`MCP_PUBLIC_URL` without a path** (`https://mcp.example.com`): the endpoint was served at
   `/mcp`, but the landing page, the startup log and the OAuth protected-resource metadata
@@ -51,8 +52,18 @@ only places where `MCP_LANG=es` answers differently from 0.3.0.
   one call, so one request could carry any number of calls to Mattermost.
 - JSON nested too deep to read is answered with `-32700 Invalid JSON`. It used to close the
   connection without an answer (HTTP) or stop the server (stdio).
-- `find_people`: a directory that cannot be reached is reported as "Could not connect to
-  Mattermost", not as an internal error.
+- A user or channel called `.` or `..` is reported as not found without asking Mattermost. Names
+  are percent-encoded as one path segment, but those two keep their meaning however they are
+  written.
+- An answer of Mattermost that is not JSON (a web page: the URL reaches something else) and a
+  connection cut half way are reported as such. They used to close the connection without an
+  answer at sign-in (HTTP) and to show as an internal error in a tool. `find_people` reports a
+  directory that cannot be reached the same way.
+- A tool argument of the wrong type (a number where text is expected) is answered as a tool
+  error the caller can read, not as an internal error.
+- HTTP mode: the cached sign-in of a token is deleted once its 60 seconds are over, when it is
+  looked up or when anyone else signs in. It used to stay in memory, unused, until 5,000 entries
+  had piled up.
 - stdio mode reads and writes UTF-8 whatever the locale says. With another encoding (a Windows
   console, `LANG=C`) the first character outside it stopped the server.
 

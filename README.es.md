@@ -205,7 +205,8 @@ Línea de comandos: `--http` elige el modo HTTP; `--host` y `--port` dicen dónd
   entorno del proceso. En modo HTTP llega con cada petición, va a Mattermost y se descarta. Lo
   único que se conserva, en memoria y durante 60 segundos, es un hash SHA-256 de cada token que
   Mattermost acaba de aceptar, junto al perfil de su usuario, para que no cada mensaje cueste una
-  consulta más. No se escribe nada en disco.
+  consulta más. Pasados esos 60 segundos la entrada deja de usarse, y se borra la próxima vez que
+  llegue ese token o que otra persona inicie sesión. No se escribe nada en disco.
 - **En modo HTTP, ponlo detrás de un proxy inverso que termine el TLS y no lo expongas
   directamente.** El servidor habla HTTP sin cifrar, así que sin el proxy los tokens cruzarían la
   red en claro. Además toma la IP del cliente de la **última** entrada de `X-Forwarded-For`, que es
@@ -220,17 +221,19 @@ Línea de comandos: `--http` elige el modo HTTP; `--host` y `--port` dicen dónd
   por mensaje (los que pasen del décimo se ignoran). El límite por IP cuenta comprobaciones de
   token contra Mattermost: un token aceptado en los últimos 60 segundos no se vuelve a comprobar y
   no cuenta.
-- **Qué se registra** (por stderr): quién inició una sesión, desde qué IP y con qué cliente; los
+- **Qué se registra** (por stderr): la línea de arranque, con la dirección en la que escucha el
+  servidor y las dos URL públicas; quién inició una sesión, desde qué IP y con qué cliente; los
   tokens rechazados (la IP, nunca el token); quién envió un mensaje a qué canal o usuario, y el id
-  del mensaje; quién editó qué mensaje. **Nunca el texto de un mensaje**, nunca un token.
+  del mensaje; quién editó qué mensaje; y los errores inesperados, tal como los nombra Python.
+  **Nunca el texto de un mensaje**, nunca un token.
 - **Qué se le puede hacer hacer al agente.** Los mensajes que lee son texto no fiable escrito por
   otras personas, y puede escribir en tu nombre. El servidor le indica al agente que confirme
   contigo antes de escribir a otros salvo que se lo hayas pedido; deja activadas las
   confirmaciones de herramientas de tu cliente, o pon `MATTERMOST_READ_ONLY=1` para un agente que
   solo lea.
 - **Los ids y nombres que vienen del agente** se validan o se codifican (percent-encoding) antes
-  de entrar en una URL de Mattermost, de modo que una referencia de canal o de mensaje manipulada
-  no puede llegar a otra ruta del API.
+  de entrar en una URL de Mattermost, y un nombre que sea `.` o `..` no se envía nunca, de modo que
+  una referencia de canal o de mensaje manipulada no puede llegar a otra ruta del API.
 
 Para avisar de una vulnerabilidad, ver [SECURITY.md](SECURITY.md).
 
@@ -302,7 +305,8 @@ respuesta hasta 20 segundos.
 | `absent_until` | texto | Se muestra tal cual. Tiene preferencia sobre `absent` |
 | `skills` | lista de textos | |
 
-Todos los campos de una persona son opcionales; los que falten no aparecen en la línea.
+Todos los campos de una persona salvo `name` son opcionales; los que falten no aparecen en la
+línea.
 
 **Errores**: un `401` se trata como sesión de Mattermost caducada; un `404` como «el directorio no
 está disponible»; cualquier otro código de error se le comunica al agente con su número.

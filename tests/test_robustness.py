@@ -1,7 +1,11 @@
 """Malformed or hostile input never crashes the server, forges a log line or turns into an internal error."""
 
 import json
+import socket
+import threading
+import time
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import support
 from support import server
@@ -104,6 +108,131 @@ class DeepJson(support.ServerCase):
         answers = [json.loads(step["raw"]) for step in run["steps"]]
         self.assertEqual(answers, [{"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Invalid JSON"}},
                                    {"jsonrpc": "2.0", "id": 1, "result": {}}])
+
+
+class DotSegments(support.ServerCase):
+    def test_a_name_that_is_a_dot_segment_is_never_sent(self):
+        # "." and ".." mean "here" and "one level up" in a URL path, however they are encoded.
+        for ref in ("@..", "@.", "main/..", "main/.", "..", ".", "~.."):
+            with self.subTest(ref=ref):
+                self.assertTrue(self.err("read_messages", {"channel": ref}).startswith("Error: "))
+        for r in self.fake.requests:
+            self.assertNotIn(r["path"].rsplit("/", 1)[1], (".", ".."), r["path"])
+
+    def test_a_user_called_dot_dot_is_reported_as_missing(self):
+        self.assertEqual(self.err("send_message", {"channel": "@..", "message": "x"}), "Error: User @.. does not exist")
+        self.assertEqual(self.sent("POST", "/api/v4/posts"), [])
+
+
+class WrongArgumentTypes(support.ServerCase):
+    def test_an_argument_of_the_wrong_type_is_a_tool_error_not_an_internal_error(self):
+        for name, arguments in (("add_reaction", {"post_id": support.post_id(1), "emoji": 5}),
+                                ("search_users", {"query": 5}),
+                                ("read_messages", {"channel": 5}),
+                                ("send_message", {"channel": ["a"], "message": "x"})):
+            with self.subTest(tool=name, arguments=arguments):
+                self.assertTrue(self.call(name, arguments)["isError"])
+        self.assertEqual(self.logs, [], "a mistake of the caller is not an internal error worth a log line")
+        self.assertEqual(self.sent("POST", "/api/v4/posts"), [])
+
+
+class WrongUpstream(support.ServerCase):
+    """MATTERMOST_API_URL that reaches something other than the Mattermost API, or a Mattermost that
+    goes away in the middle of an answer."""
+
+    NOT_JSON = ("Mattermost did not answer with JSON ({what}). "
+                "Check MATTERMOST_URL and MATTERMOST_API_URL.")
+
+    def web_page(self):
+        class Page(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                body = b"<html><body>Sign in</body></html>"
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), Page)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(support.stop_quickly, httpd, thread)
+        return "http://127.0.0.1:%d" % httpd.server_address[1]
+
+    def hangs_up(self):
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(8)
+        self.addCleanup(listener.close)
+
+        def serve():
+            while True:
+                try:
+                    conn, _ = listener.accept()
+                except OSError:
+                    return
+                conn.recv(65536)
+                conn.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        return "http://127.0.0.1:%d" % listener.getsockname()[1]
+
+    def tools_at(self, api_url, **kw):
+        return server.Tools(server.Mattermost(support.SITE, support.TOKEN_ALICE, api_url=api_url), **kw)
+
+    def test_a_tool_reports_an_answer_that_is_not_json(self):
+        text = self.err("whoami", {}, self.tools_at(self.web_page()))
+        self.assertEqual(text, "Error: " + self.NOT_JSON.format(what="GET /users/me"))
+        self.assertEqual(self.logs, [])
+
+    def test_the_directory_reports_an_answer_that_is_not_json(self):
+        tools = self.tools_at(self.web_page(), people_path=support.PEOPLE_PATH)
+        text = self.err("find_people", {"query": "alice"}, tools)
+        self.assertEqual(text, "Error: " + self.NOT_JSON.format(what="GET " + support.PEOPLE_PATH))
+        self.assertEqual(self.logs, [])
+
+    def test_http_sign_in_answers_502_when_the_answer_is_not_json(self):
+        srv = self.http(MATTERMOST_API_URL=self.web_page())
+        r = srv.rpc(PING)
+        self.assertEqual((r.status, r.json()), (502, {"error": self.NOT_JSON.format(what="GET /users/me")}))
+
+    def test_a_tool_reports_a_connection_that_is_cut(self):
+        text = self.err("whoami", {}, self.tools_at(self.hangs_up()))
+        self.assertTrue(text.startswith("Error: Could not connect to Mattermost: "), text)
+        self.assertEqual(self.logs, [])
+
+    def test_the_directory_reports_a_connection_that_is_cut(self):
+        tools = self.tools_at(self.hangs_up(), people_path=support.PEOPLE_PATH)
+        text = self.err("find_people", {"query": "alice"}, tools)
+        self.assertTrue(text.startswith("Error: Could not connect to Mattermost: "), text)
+        self.assertEqual(self.logs, [])
+
+    def test_http_sign_in_answers_502_when_the_connection_is_cut(self):
+        srv = self.http(MATTERMOST_API_URL=self.hangs_up())
+        r = srv.rpc(PING)
+        self.assertEqual(r.status, 502)
+        self.assertTrue(r.json()["error"].startswith("Could not connect to Mattermost: "), r.json())
+
+
+class AuthCacheForgets(unittest.TestCase):
+    def test_an_expired_entry_is_removed_when_it_is_looked_up(self):
+        cache = server.AuthCache(ttl=0.01)
+        cache.put("hash", {"id": "u1"})
+        time.sleep(0.05)
+        self.assertIsNone(cache.get("hash"))
+        self.assertEqual(cache.data, {})
+
+    def test_a_new_entry_removes_the_ones_that_expired(self):
+        cache = server.AuthCache(ttl=0.01)
+        cache.put("old", {"id": "u1"})
+        time.sleep(0.05)
+        cache.ttl = 60
+        cache.put("new", {"id": "u2"})
+        self.assertEqual(sorted(cache.data), ["new"])
+        self.assertEqual(cache.get("new"), {"id": "u2"})
 
 
 class LogLines(support.ServerCase):

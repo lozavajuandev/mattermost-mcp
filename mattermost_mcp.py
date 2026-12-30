@@ -21,13 +21,14 @@ Environment variables:
   MATTERMOST_TOKEN        stdio only: personal access token                      (required in stdio)
   MATTERMOST_TEAM         default team                                           (optional)
   MATTERMOST_SIGNATURE    text appended to every message sent                    (optional)
-  MATTERMOST_READ_ONLY    "1" removes the tools that write                       (optional)
+  MATTERMOST_READ_ONLY    "1", "true" or "yes" removes the tools that write      (optional)
   MATTERMOST_PEOPLE_PATH  path of a company directory endpoint on the Mattermost server,
                           e.g. /plugins/com.example.directory/api/v1/people;
                           enables the find_people tool                           (optional)
   MCP_LANG                language of everything users and the model read: en (default) or es
   MCP_PUBLIC_URL          http only: public URL of the endpoint, e.g. https://chat.example.com/mcp
   MCP_RATE_LIMIT          http only: calls per minute and user (default 60)
+  MCP_HOST, MCP_PORT      http only: where to listen, same as --host and --port (127.0.0.1, 8787)
 """
 
 import argparse
@@ -35,6 +36,7 @@ import base64
 import collections
 import hashlib
 import html
+import http.client
 import json
 import mimetypes
 import os
@@ -195,6 +197,8 @@ ES = {
     "Invalid params": "Parámetros inválidos",
     "Method not supported: {method}": "Método no soportado: {method}",
     "Internal error": "Error interno",
+    "Mattermost did not answer with JSON ({method} {path}). Check MATTERMOST_URL and MATTERMOST_API_URL.":
+        "Mattermost no respondió con JSON ({method} {path}). Revisa MATTERMOST_URL y MATTERMOST_API_URL.",
     "Invalid JSON": "JSON inválido",
 
     # -- HTTP error bodies
@@ -253,6 +257,27 @@ def check_id(name, value):
     return value
 
 
+def path_segment(text):
+    """`text` as one segment of a URL path. "." and ".." are read as "here" and "one level up"
+    however they are encoded, so a name that is one of them is never sent."""
+    if text in (".", ".."):
+        raise MMError(_("not found"))
+    return urllib.parse.quote(text, safe="")
+
+
+def read_json(resp, method, path):
+    """The body of an answer of Mattermost. A web page here means the URL reaches something else."""
+    try:
+        return json.loads(resp.read().decode() or "null")
+    except ValueError:
+        raise MMError(_("Mattermost did not answer with JSON ({method} {path}). "
+                        "Check MATTERMOST_URL and MATTERMOST_API_URL.").format(method=method, path=path))
+
+
+def connection_problem(e):
+    return MMError(_("Could not connect to Mattermost: {reason}").format(reason=getattr(e, "reason", None) or e))
+
+
 class Mattermost:
     def __init__(self, site_url, token, default_team=None, api_url=None):
         self.site = site_url.rstrip("/")
@@ -279,7 +304,7 @@ class Mattermost:
         r = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
             with urllib.request.urlopen(r, timeout=30) as resp:
-                return json.loads(resp.read().decode() or "null")
+                return read_json(resp, method, path)
         except urllib.error.HTTPError as e:
             try:
                 msg = json.loads(e.read().decode()).get("message", "")
@@ -289,8 +314,8 @@ class Mattermost:
                 raise MMAuthError(_("Mattermost session invalid or expired"))
             raise MMError(_("Mattermost {code} on {method} {path}: {detail}").format(
                 code=e.code, method=method, path=path, detail=msg or e.reason))
-        except urllib.error.URLError as e:
-            raise MMError(_("Could not connect to Mattermost: {reason}").format(reason=e.reason))
+        except (OSError, http.client.HTTPException) as e:  # refused, timed out, cut half way
+            raise connection_problem(e)
 
     # -- users --------------------------------------------------------------
     def me(self):
@@ -302,7 +327,7 @@ class Mattermost:
     def user_by_name(self, username):
         username = username.lstrip("@").strip()
         try:
-            u = self.req("GET", f"/users/username/{urllib.parse.quote(username, safe='')}")
+            u = self.req("GET", f"/users/username/{path_segment(username)}")
         except MMAuthError:
             raise
         except MMError:
@@ -364,7 +389,7 @@ class Mattermost:
         teams = [self.team(team)] if (team or self.default_team) else self.teams()
         for t in teams:
             try:
-                return self.req("GET", f"/teams/{t['id']}/channels/name/{urllib.parse.quote(ref, safe='')}")
+                return self.req("GET", f"/teams/{t['id']}/channels/name/{path_segment(ref)}")
             except MMAuthError:
                 raise
             except MMError:
@@ -564,15 +589,15 @@ class Tools:
                                                  "X-Requested-With": "XMLHttpRequest"})
         try:
             with urllib.request.urlopen(r, timeout=20) as resp:
-                data = json.loads(resp.read().decode())
+                data = read_json(resp, "GET", self.people_path)
         except urllib.error.HTTPError as e:
             if e.code == 401:
                 raise MMAuthError(_("Mattermost session invalid or expired"))
             if e.code == 404:
                 raise MMError(_("The directory is not available (plugin not installed or disabled)"))
             raise MMError(_("Directory not available ({code})").format(code=e.code))
-        except urllib.error.URLError as e:
-            raise MMError(_("Could not connect to Mattermost: {reason}").format(reason=e.reason))
+        except (OSError, http.client.HTTPException) as e:
+            raise connection_problem(e)
         people = data.get("people") or []
         if not people:
             return _("No results in the directory.")
@@ -716,7 +741,8 @@ def handle_rpc(msg, tools):
                 result = {"content": [{"type": "text", "text": text}], "isError": False}
             except MMAuthError:
                 raise
-            except (MMError, TypeError, ValueError, KeyError) as e:
+            except (MMError, TypeError, ValueError, KeyError, AttributeError) as e:
+                # The last four: an argument that is missing or of the wrong type. The caller can fix it.
                 result = {"content": [{"type": "text", "text": f"Error: {e}"}], "isError": True}
         elif method in ("resources/list", "prompts/list"):
             result = {method.split("/")[0]: []}
@@ -799,7 +825,8 @@ class RateLimiter:
 
 
 class AuthCache:
-    """token (hash) -> user, 60 s. Avoids asking Mattermost on every JSON-RPC message."""
+    """token (hash) -> user, 60 s. Avoids asking Mattermost on every JSON-RPC message.
+    An entry past its time is deleted when it is looked up or when anyone else signs in."""
 
     def __init__(self, ttl=60):
         self.ttl, self.data, self.lock = ttl, {}, threading.Lock()
@@ -807,14 +834,16 @@ class AuthCache:
     def get(self, key):
         with self.lock:
             v = self.data.get(key)
-            return v[1] if v and v[0] > time.monotonic() else None
+            if v and v[0] <= time.monotonic():
+                del self.data[key]
+                v = None
+            return v[1] if v else None
 
     def put(self, key, user):
         with self.lock:
-            if len(self.data) > 5000:
-                now = time.monotonic()
-                self.data = {k: v for k, v in self.data.items() if v[0] > now}
-            self.data[key] = (time.monotonic() + self.ttl, user)
+            now = time.monotonic()
+            self.data = {k: v for k, v in self.data.items() if v[0] > now}
+            self.data[key] = (now + self.ttl, user)
 
     def drop(self, key):
         with self.lock:

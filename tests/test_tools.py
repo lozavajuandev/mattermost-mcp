@@ -561,7 +561,7 @@ class InputHardening(support.ServerCase):
                    % support.TEAM_MAIN["id"])
         for r in self.fake.requests:
             self.assertTrue(r["path"].startswith(allowed), r["path"])
-            self.assertNotIn("/../", r["path"])
+            self.assertNotIn("..", r["path"].split("/"))
         self.assertEqual(self.sent("POST", "/api/v4/posts"), [])
 
 

@@ -57,6 +57,8 @@ NOT_IN_V030 = {
     "MATTERMOST_PEOPLE_PATH must be a path on the Mattermost server, starting with /":
         "MATTERMOST_PEOPLE_PATH debe ser una ruta del servidor de Mattermost que empiece por /",
     "Invalid params": "Parámetros inválidos",
+    "Mattermost did not answer with JSON ({method} {path}). Check MATTERMOST_URL and MATTERMOST_API_URL.":
+        "Mattermost no respondió con JSON ({method} {path}). Revisa MATTERMOST_URL y MATTERMOST_API_URL.",
     # Reworded in 0.4.0: v0.3.0 named a specific product, a private plugin or a private host here.
     "Company directory: finds people by name, job title, department or extension, who knows about a "
     "topic, who is absent today, or the members of a department. Returns job title, department, "
